@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Electric Blue rounded core badge -->
+    <path
+        android:fillColor="#0066FF"
+        android:pathData="M34,26 L74,26 Q82,26 82,34 L82,74 Q82,82 74,82 L34,82 Q26,82 26,74 L26,34 Q26,26 34,26 Z" />
+    <!-- Crisp white EV charging bolt -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M58,34 L39,57 L52,57 L49,74 L69,50 L56,50 Z" />
+    <!-- Emerald AI telemetry dot accent -->
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M71,34 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+</vector>

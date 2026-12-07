@@ -1,0 +1,544 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoltEdge AI — Smart EV Charging Management</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9ee0c330c30f2b95===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-blue': '#0066FF',
+        'emerald-green': '#10B981',
+        'ai-purple': '#8B5CF6',
+        'ai-purple-container': '#F3E8FF',
+        'on-ai-purple-container': '#5B21B6',
+        'energy-cyan': '#06B6D4',
+        'energy-cyan-container': '#ECFEFF',
+        'on-energy-cyan-container': '#0E7490',
+        'revenue-orange': '#F59E0B',
+        'revenue-orange-container': '#FEF3C7',
+        'on-revenue-orange-container': '#92400E',
+        'amber-warning': '#D97706',
+        'light-primary': '#0050CB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0066FF',
+        'light-on-primary-container': '#F8F7FF',
+        'light-secondary': '#006C49',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#6CF8BB',
+        'light-on-secondary-container': '#003824',
+        'light-tertiary': '#A33200',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF9FF',
+        'light-on-background': '#131B2E',
+        'light-surface': '#FAF9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F3FF',
+        'light-surface-container': '#E9EDFF',
+        'light-surface-container-high': '#E1E8FF',
+        'light-on-surface': '#131B2E',
+        'light-on-surface-variant': '#424656',
+        'light-outline': '#727687',
+        'light-outline-variant': '#C2C6D8',
+        'dark-primary': '#B3C5FF',
+        'dark-on-primary': '#002B75',
+        'dark-primary-container': '#0066FF',
+        'dark-on-primary-container': '#F8F7FF',
+        'dark-secondary': '#4EDEA3',
+        'dark-on-secondary': '#003824',
+        'dark-secondary-container': '#00A572',
+        'dark-on-secondary-container': '#002114',
+        'dark-tertiary': '#FFB59D',
+        'dark-on-tertiary': '#5D1900',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0A1325',
+        'dark-on-background': '#DAE2FC',
+        'dark-surface': '#0A1325',
+        'dark-surface-container-lowest': '#050E20',
+        'dark-surface-container-low': '#131B2E',
+        'dark-surface-container': '#171F32',
+        'dark-surface-container-high': '#212A3D',
+        'dark-on-surface': '#DAE2FC',
+        'dark-on-surface-variant': '#C2C6D8',
+        'dark-outline': '#8C90A1',
+        'dark-outline-variant': '#424656',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-dark-surface border-b border-dark-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <a href="#top" class="flex items-center gap-gutter-sm text-dark-on-surface">
+        <span class="w-9 h-9 rounded bg-electric-blue flex items-center justify-center text-light-on-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bolt</span>
+        </span>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">VoltEdge AI</span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="#features" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">Platform</a>
+        <a href="#ai-optimization" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">AI Optimizer</a>
+        <a href="#pricing" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">Pricing</a>
+        <a href="#faq" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../admin-dashboard/AdminDashboard.html" data-design-text-token="label-lg" class="hidden sm:inline-flex items-center px-gutter-md py-2 rounded border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change">
+          Admin Console
+        </a>
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openDemoModal(&#39;Get Started&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Get Started</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+
+    <!-- Hero Section (Dark Navy) -->
+    <section class="bg-dark-surface text-dark-on-surface py-section border-b border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+          <div class="inline-flex items-center gap-gutter-sm self-start px-3 py-1 rounded-full bg-dark-surface-container-high border border-dark-outline-variant">
+            <span class="w-2 h-2 rounded-full bg-emerald-green" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary">Edge-Based AI + OCPP 2.0.1 Ready</span>
+          </div>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-dark-on-surface text-balance">Smart EV Charging Management</h1>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant text-pretty max-w-prose">
+            Orchestrate commercial EV chargers, automate edge-AI load balancing, and monitor real-time ESP32 &amp; MQTT station telemetry from a single high-availability command plane.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openDemoModal(&#39;Get Started&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Get Started</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </button>
+
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="openDemoModal(&#39;Request Demo&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded border border-dark-outline-variant bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container-high transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Request Demo</span>
+            </button>
+          </div>
+
+          <!-- Key Platform Metrics -->
+          <div class="grid grid-cols-3 gap-gutter-md pt-gutter-md border-t border-dark-outline-variant">
+            <div>
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface tabular-nums">99.4%</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Charger Uptime</p>
+            </div>
+            <div>
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-secondary tabular-nums">-28%</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Peak Demand Cost</p>
+            </div>
+            <div>
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface tabular-nums">&lt;120ms</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Edge AI Inference</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="relative rounded-lg overflow-hidden border border-dark-outline-variant bg-dark-surface-container-low">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBU9YiaNbIer9oKtXSLD_xZWwoTu47v4gkAegXvQ50WCBIyy-VcV_wmCXlD9NMsHLdWcSEbRkgYfV9CH7i-KQqePRU4IQnzD-OsjCiD0tC-BmaEjxcuEIWiIGDeGW55EBIEHhuuqNmy7cJCQU9eagLWoA11VxvFGMD9yppHUrwFS5shpdThh_krlnKeQhD_WqTyCtwTXVnuFgRbE8gWXC0eHo8NGN9VESencQ1TZ7jQTQKCqE4OP4HVuXf8" alt="Modern commercial EV fast charging station hub with electric SUV" class="w-full h-96 object-cover" data-stitch-original-src="701a9fbf9511a993===../../images/ev_charging_hero.jpg">
+            <div class="p-gutter-md bg-dark-surface-container border-t border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-dark-secondary" aria-hidden="true">psychology</span>
+                <div>
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">AI Load Balancer Active</p>
+                  <p data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">Hub-04 • 312 kW / 400 kW Cap</p>
+                </div>
+              </div>
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-dark-surface-container-high text-dark-secondary font-label text-label-sm">Simulated Preview</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Platform Features (Light Surface) -->
+    <section id="features" class="py-section bg-light-surface">
+      <div class="max-w-7xl mx-auto px-gutter-lg">
+        <div class="max-w-2xl mb-gutter-xl flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+            Unified software for charging operators and energy teams
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+            Built for commercial hubs, fleet depots, and smart campuses using OCPP, MQTT, and edge-AI forecasting.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Feature 1: AI Optimization -->
+          <article id="ai-optimization" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="w-11 h-11 rounded bg-light-surface-container-low flex items-center justify-center text-light-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">psychology</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">AI-Powered Charging Optimization</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Scikit-learn demand models predict hourly grid load, balance kW allocation across bays, and flag abnormal energy draw before transformer limits trip.
+            </p>
+            <ul class="mt-auto pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+              <li class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface">
+                <span class="material-symbols-outlined text-light-secondary text-title-md" aria-hidden="true">check_circle</span>
+                <span>Dynamic load balancing</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface">
+                <span class="material-symbols-outlined text-light-secondary text-title-md" aria-hidden="true">check_circle</span>
+                <span>Off-peak schedule recommendations</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Feature 2: Charger Management -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="w-11 h-11 rounded bg-light-surface-container-low flex items-center justify-center text-light-secondary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">ev_station</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Charger &amp; Fleet Management</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Monitor online/offline status, inspect live kW output, trigger remote start/stop commands, and manage OCPP-ready or ESP32-MQTT hardware nodes.
+            </p>
+            <ul class="mt-auto pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+              <li class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface">
+                <span class="material-symbols-outlined text-light-secondary text-title-md" aria-hidden="true">check_circle</span>
+                <span>ESP32 + MQTT + ThingsBoard bridge</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface">
+                <span class="material-symbols-outlined text-light-secondary text-title-md" aria-hidden="true">check_circle</span>
+                <span>Built-in hardware simulator mode</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Feature 3: Energy Analytics & Tariffs -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="w-11 h-11 rounded bg-light-surface-container-low flex items-center justify-center text-light-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">analytics</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Energy Analytics &amp; Billing</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Track kWh delivered, configure time-of-use tariffs per kWh, generate customer invoices, and export revenue reports with payment-gateway readiness.
+            </p>
+            <ul class="mt-auto pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+              <li class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface">
+                <span class="material-symbols-outlined text-light-secondary text-title-md" aria-hidden="true">check_circle</span>
+                <span>Automated session invoicing</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface">
+                <span class="material-symbols-outlined text-light-secondary text-title-md" aria-hidden="true">check_circle</span>
+                <span>Customer wallet &amp; slot booking</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Plans -->
+    <section id="pricing" class="py-section bg-light-surface-container-low border-y border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg">
+        <div class="max-w-2xl mb-gutter-xl flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+            Transparent pricing per active charger
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant">
+            Start with our local simulator and scale to multi-site commercial deployments.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Starter -->
+          <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Starter</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">For pilot sites &amp; single-station operators.</p>
+              <div class="pt-gutter-sm flex items-center gap-gutter-xs">
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface tabular-nums">$19</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">/ charger / mo</span>
+              </div>
+              <ul class="pt-gutter-md flex flex-col gap-gutter-sm border-t border-light-outline-variant">
+                <li class="font-body text-body-md text-light-on-surface">Up to 10 EV chargers</li>
+                <li class="font-body text-body-md text-light-on-surface">MQTT &amp; OCPP simulator</li>
+                <li class="font-body text-body-md text-light-on-surface">Basic tariff &amp; invoice engine</li>
+              </ul>
+            </div>
+            <button type="button" onclick="openDemoModal(&#39;Starter Plan&#39;)" class="w-full py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+              Select Starter
+            </button>
+          </article>
+
+          <!-- Growth (Highlighted Dark Navy) -->
+          <article class="h-full bg-dark-surface text-dark-on-surface border border-electric-blue rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Growth AI</h3>
+                <span class="px-2.5 py-0.5 rounded-full bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm">Most Popular</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Full edge-AI load balancing &amp; fleet analytics.</p>
+              <div class="pt-gutter-sm flex items-center gap-gutter-xs">
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface tabular-nums">$39</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">/ charger / mo</span>
+              </div>
+              <ul class="pt-gutter-md flex flex-col gap-gutter-sm border-t border-dark-outline-variant">
+                <li class="font-body text-body-md text-dark-on-surface">Up to 150 EV chargers</li>
+                <li class="font-body text-body-md text-dark-on-surface">AI demand prediction &amp; anomaly alerts</li>
+                <li class="font-body text-body-md text-dark-on-surface">Customer booking app &amp; wallet</li>
+              </ul>
+            </div>
+            <button type="button" onclick="openDemoModal(&#39;Growth AI Plan&#39;)" class="w-full py-2.5 rounded bg-electric-blue text-light-on-primary hover:bg-light-primary font-label text-label-lg transition-colors duration-state-change">
+              Start Growth Trial
+            </button>
+          </article>
+
+          <!-- Enterprise -->
+          <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Enterprise</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-balance">Custom SLA, ThingsBoard cluster &amp; ERP sync.</p>
+              <div class="pt-gutter-sm flex items-center gap-gutter-xs">
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Custom</span>
+              </div>
+              <ul class="pt-gutter-md flex flex-col gap-gutter-sm border-t border-light-outline-variant">
+                <li class="font-body text-body-md text-light-on-surface">Unlimited stations &amp; edge nodes</li>
+                <li class="font-body text-body-md text-light-on-surface">Custom ML load models</li>
+                <li class="font-body text-body-md text-light-on-surface">24/7 NOC &amp; dedicated OCPP gateway</li>
+              </ul>
+            </div>
+            <button type="button" onclick="openDemoModal(&#39;Enterprise Sales&#39;)" class="w-full py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+              Contact Sales
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Testimonials -->
+    <section class="py-section bg-light-surface">
+      <div class="max-w-7xl mx-auto px-gutter-lg">
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface mb-gutter-xl">
+          Trusted by infrastructure operators
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface text-pretty">
+              &#34;VoltEdge AI cut our depot peak demand charges by 26% in the first quarter. Having simulated MQTT testing alongside live OCPP telemetry saved weeks of commissioning.&#34;
+            </p>
+            <div class="flex items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDwOBVbXvKzgrYahXxeGiaEqijFh1R1NwuFFZU5kDnbvbsvfAJNSMbTpvZ-HFLzvgXRIrVFpb_ygyZGIJ1WlZLerrU3xKTyAUiCYMXanXaaL1jzUCio-5s8cxjZ3Ang2mIbFrV-c-oGNcuBfLZFP1ToOpWJl0oDvLvbony8OJTceIccSzpz1SYLL6DsRNSg_pYumhv_yhwTuleHbltvYNcA2dxu46ACvCV2uQGESSJhAjGOvVB2Vg" alt="Elena Vance" class="w-12 h-12 rounded-full object-cover" data-stitch-original-src="53452a4cd2b7989a===../../images/avatar_elena.jpg">
+              <div>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Elena Vance</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Fleet Operations Director, MetroGrid Transit</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface text-pretty">
+              &#34;The anomaly detection caught a failing DC rectifier cooling fan before it caused downtime. Our drivers love the instant invoice downloads and bay reservations.&#34;
+            </p>
+            <div class="flex items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBupympPH91ej6gJLoXU93ZuZbdPN0HXuqROGFh7eSYLkxa9qaCB5Cj2befCVcN2eXt1iLAYTNb5qU2JzrUQn45Iw5ovmoYFnf6r2C8jw9iRShzztEcLGE6SssLdLnFsiNv-D7FOFerZArQt7DXNzDaDxBz8gleHj06yQy7zjcnNVV0O9rVTzYTWcHun-tXPFxIKnKWjEW3dRD2jPmvZR1tfLLFIiPipt7Jc7rexdN7xY6o-glCPlf3" alt="Marcus Thorne" class="w-12 h-12 rounded-full object-cover" data-stitch-original-src="5a14b3561dd94f38===../../images/avatar_marcus.jpg">
+              <div>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Marcus Thorne</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">CTO, Pacific Charge Networks</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-section bg-light-surface-container-low border-t border-light-outline-variant">
+      <div class="max-w-4xl mx-auto px-gutter-lg">
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface mb-gutter-xl">
+          Frequently asked questions
+        </h2>
+
+        <div class="flex flex-col gap-gutter-md" id="faq-list">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md">
+            <button type="button" onclick="toggleFaq(this)" aria-expanded="true" class="w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">How does VoltEdge AI work without physical ESP32 hardware connected?</span>
+              <span class="material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="px-gutter-lg pb-gutter-md text-body-md text-light-on-surface-variant">
+              When physical ESP32 or OCPP chargers are unavailable, the built-in MQTT telemetry simulator generates realistic voltage, current, and session curves—clearly labeled as &#34;Simulated&#34; across every dashboard view.
+            </div>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md">
+            <button type="button" onclick="toggleFaq(this)" aria-expanded="false" class="w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Which IoT protocols and chargers are supported?</span>
+              <span class="material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="hidden px-gutter-lg pb-gutter-md text-body-md text-light-on-surface-variant">
+              VoltEdge AI supports OCPP 1.6J / 2.0.1-ready commercial chargers as well as custom ESP32 edge controllers communicating over MQTT and ThingsBoard telemetry pipelines.
+            </div>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md">
+            <button type="button" onclick="toggleFaq(this)" aria-expanded="false" class="w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">How does the AI load optimizer reduce electricity costs?</span>
+              <span class="material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="hidden px-gutter-lg pb-gutter-md text-body-md text-light-on-surface-variant">
+              Our Python Scikit-learn regression and anomaly models forecast station demand 24 hours ahead, dynamically cap per-bay kW during peak utility windows, and recommend off-peak charging schedules.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-dark-surface text-dark-on-surface border-t border-dark-outline-variant py-gutter-xl">
+    <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-dark-secondary" aria-hidden="true">bolt</span>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">VoltEdge AI</span>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+          Edge-Based AI Smart EV Charging Station Optimizer
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-lg">
+        <a href="#features" class="font-body text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">Platform</a>
+        <a href="#pricing" class="font-body text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">Pricing</a>
+        <a href="../admin-dashboard/AdminDashboard.html" class="font-body text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">Admin Dashboard</a>
+        <span class="font-body text-body-md text-dark-on-surface-variant">© 2026 VoltEdge AI</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Demo / Get Started Modal -->
+  <div id="demo-modal" class="hidden fixed inset-0 z-50 bg-dark-surface-container-lowest/80 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg max-w-md w-full p-gutter-lg flex flex-col gap-gutter-md shadow-lg">
+      <div class="flex items-center justify-between">
+        <h3 id="demo-modal-title" class="font-headline text-title-lg text-light-on-surface">Request Demo</h3>
+        <button type="button" onclick="closeDemoModal()" aria-label="Close modal" class="p-1 rounded hover:bg-light-surface-container-low text-light-on-surface-variant">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p class="font-body text-body-md text-light-on-surface-variant">
+        Launch the interactive Admin Dashboard or book a guided walkthrough with our EV engineering team.
+      </p>
+      <form onsubmit="submitDemoForm(event)" class="flex flex-col gap-gutter-md">
+        <div>
+          <label for="demo-email" class="block font-label text-label-sm text-light-on-surface mb-1">Work Email</label>
+          <input id="demo-email" type="email" required placeholder="operator@metrogrid.io" class="w-full rounded border-light-outline-variant text-body-md">
+        </div>
+        <div class="flex items-center justify-end gap-gutter-sm">
+          <button type="button" onclick="closeDemoModal()" class="px-gutter-md py-2 rounded border border-light-outline-variant font-label text-label-lg text-light-on-surface">Cancel</button>
+          <button type="submit" class="px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Submit Request</button>
+        </div>
+      </form>
+      <p id="demo-feedback" class="hidden font-body text-body-md text-light-secondary"></p>
+    </div>
+  </div>
+
+  <script>
+    function toggleFaq(btn) {
+      const panel = btn.nextElementSibling;
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      panel.classList.toggle('hidden');
+    }
+
+    function openDemoModal(contextTitle) {
+      document.getElementById('demo-modal-title').textContent = contextTitle;
+      document.getElementById('demo-feedback').classList.add('hidden');
+      document.getElementById('demo-modal').classList.remove('hidden');
+    }
+
+    function closeDemoModal() {
+      document.getElementById('demo-modal').classList.add('hidden');
+    }
+
+    function submitDemoForm(e) {
+      e.preventDefault();
+      const email = document.getElementById('demo-email').value;
+      const feedback = document.getElementById('demo-feedback');
+      feedback.textContent = 'Demo request logged for ' + email + '. You can also explore the live Admin Console.';
+      feedback.classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>

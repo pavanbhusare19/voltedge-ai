@@ -1,0 +1,609 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoltEdge AI — Charger Management</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9ee0c330c30f2b95===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-blue': '#0066FF',
+        'emerald-green': '#10B981',
+        'ai-purple': '#8B5CF6',
+        'ai-purple-container': '#F3E8FF',
+        'on-ai-purple-container': '#5B21B6',
+        'energy-cyan': '#06B6D4',
+        'energy-cyan-container': '#ECFEFF',
+        'on-energy-cyan-container': '#0E7490',
+        'revenue-orange': '#F59E0B',
+        'revenue-orange-container': '#FEF3C7',
+        'on-revenue-orange-container': '#92400E',
+        'amber-warning': '#D97706',
+        'light-primary': '#0050CB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0066FF',
+        'light-on-primary-container': '#F8F7FF',
+        'light-secondary': '#006C49',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#6CF8BB',
+        'light-on-secondary-container': '#003824',
+        'light-tertiary': '#A33200',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF9FF',
+        'light-on-background': '#131B2E',
+        'light-surface': '#FAF9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F3FF',
+        'light-surface-container': '#E9EDFF',
+        'light-surface-container-high': '#E1E8FF',
+        'light-on-surface': '#131B2E',
+        'light-on-surface-variant': '#424656',
+        'light-outline': '#727687',
+        'light-outline-variant': '#C2C6D8',
+        'dark-primary': '#B3C5FF',
+        'dark-on-primary': '#002B75',
+        'dark-primary-container': '#0066FF',
+        'dark-on-primary-container': '#F8F7FF',
+        'dark-secondary': '#4EDEA3',
+        'dark-on-secondary': '#003824',
+        'dark-secondary-container': '#00A572',
+        'dark-on-secondary-container': '#002114',
+        'dark-tertiary': '#FFB59D',
+        'dark-on-tertiary': '#5D1900',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0A1325',
+        'dark-on-background': '#DAE2FC',
+        'dark-surface': '#0A1325',
+        'dark-surface-container-lowest': '#050E20',
+        'dark-surface-container-low': '#131B2E',
+        'dark-surface-container': '#171F32',
+        'dark-surface-container-high': '#212A3D',
+        'dark-on-surface': '#DAE2FC',
+        'dark-on-surface-variant': '#C2C6D8',
+        'dark-outline': '#8C90A1',
+        'dark-outline-variant': '#424656',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex">
+
+  <!-- Persistent Dark Navy Sidebar (Shell parity with AdminDashboard) -->
+  <aside id="sidebar" class="hidden lg:flex lg:flex-col w-64 min-h-screen bg-dark-surface text-dark-on-surface border-r border-dark-outline-variant shrink-0">
+    <div class="p-gutter-lg border-b border-dark-outline-variant flex items-center gap-gutter-sm">
+      <span class="w-9 h-9 rounded bg-electric-blue flex items-center justify-center text-light-on-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bolt</span>
+      </span>
+      <div>
+        <p data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">VoltEdge AI</p>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary">Operator Console</p>
+      </div>
+    </div>
+
+    <nav aria-label="Dashboard Navigation" class="flex-1 p-gutter-md flex flex-col gap-gutter-xs">
+      <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+        <span>Dashboard</span>
+      </a>
+      <a href="#chargers-inventory" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-electric-blue text-light-on-primary font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">ev_station</span>
+        <span>Chargers</span>
+      </a>
+      <a href="../admin-dashboard/AdminDashboard.html#ai-optimizer" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">psychology</span>
+        <span>AI Optimizer</span>
+      </a>
+      <a href="../admin-dashboard/AdminDashboard.html#transactions" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+        <span>Tariffs &amp; Payments</span>
+      </a>
+      <a href="#iot-telemetry" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">router</span>
+        <span>IoT &amp; OCPP</span>
+      </a>
+    </nav>
+
+    <div class="p-gutter-md border-t border-dark-outline-variant flex flex-col gap-gutter-sm">
+      <div class="p-3 rounded bg-dark-surface-container-low border border-dark-outline-variant">
+        <div class="flex items-center justify-between gap-gutter-xs mb-1">
+          <span class="font-label text-label-sm text-dark-secondary">MQTT Simulator</span>
+          <span class="w-2 h-2 rounded-full bg-emerald-green" aria-hidden="true"></span>
+        </div>
+        <p class="font-mono text-mono-md text-dark-on-surface-variant">ESP32-SIM • 42ms</p>
+      </div>
+      <a href="../landing-page/SmartEVLanding.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span>Back to Landing</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <div class="flex-1 flex flex-col min-w-0">
+
+    <!-- Top Operational Header (Shell parity with AdminDashboard) -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <button type="button" onclick="toggleMobileNav()" aria-label="Toggle navigation" class="lg:hidden p-2 rounded border border-light-outline-variant text-light-on-surface">
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+        <div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Charger Management</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Add, configure, and monitor OCPP &amp; ESP32-MQTT charging units</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">
+          <span class="w-2 h-2 rounded-full bg-amber-warning" aria-hidden="true"></span>
+          Simulated Hardware Mode
+        </span>
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openAddModal()" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          <span>Add Charger</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="chargers-inventory" class="p-gutter-lg flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto">
+
+      <!-- Summary Counters -->
+      <section aria-label="Charger Fleet Summary" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">Total Chargers</span>
+          <p id="stat-total" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface tabular-nums">6</p>
+        </article>
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">Available</span>
+          <p id="stat-available" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary tabular-nums">2</p>
+        </article>
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">Active Charging</span>
+          <p id="stat-charging" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-secondary tabular-nums">3</p>
+        </article>
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">Offline / Fault</span>
+          <p id="stat-offline" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-error tabular-nums">1</p>
+        </article>
+      </section>
+
+      <!-- Filter & Search Bar -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" onclick="setFilter(&#39;all&#39;, this)" class="filter-btn px-3 py-1.5 rounded bg-dark-surface text-dark-on-surface font-label text-label-sm">All Units</button>
+          <button type="button" onclick="setFilter(&#39;Charging&#39;, this)" class="filter-btn px-3 py-1.5 rounded bg-light-surface-container text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-sm">Charging</button>
+          <button type="button" onclick="setFilter(&#39;Available&#39;, this)" class="filter-btn px-3 py-1.5 rounded bg-light-surface-container text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-sm">Available</button>
+          <button type="button" onclick="setFilter(&#39;Offline&#39;, this)" class="filter-btn px-3 py-1.5 rounded bg-light-surface-container text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-sm">Offline</button>
+        </div>
+
+        <div class="w-full sm:w-72">
+          <label for="search-chargers" class="sr-only">Search by Charger ID or Location</label>
+          <input id="search-chargers" type="search" oninput="renderChargers()" placeholder="Search ID or station..." class="w-full rounded border-light-outline-variant text-body-md bg-light-surface">
+        </div>
+      </section>
+
+      <!-- Chargers Inventory & Power Monitoring Table -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+        <div class="p-gutter-md border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Station &amp; Charger Inventory</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Live power output monitoring and simulated relay controls</p>
+          </div>
+          <span id="iot-telemetry" class="font-mono text-mono-md text-light-on-surface-variant">OCPP 2.0.1 + ESP32 MQTT</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-sm text-light-on-surface-variant uppercase">Charger ID</th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-sm text-light-on-surface-variant uppercase">Location &amp; Connector</th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-sm text-light-on-surface-variant uppercase">Protocol &amp; Firmware</th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-sm text-light-on-surface-variant uppercase">Status</th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-sm text-light-on-surface-variant uppercase">Power &amp; Session</th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-sm text-light-on-surface-variant uppercase">Relay &amp; Actions</th>
+              </tr>
+            </thead>
+            <tbody id="chargers-tbody" class="divide-y divide-light-outline-variant"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Live Sensor Diagnostics & Charger Session History -->
+      <section id="iot-telemetry" class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- Hardware & Sensor Diagnostics (1 col, Dark Navy) -->
+        <article class="h-full bg-dark-surface text-dark-on-surface border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm border-b border-dark-outline-variant pb-gutter-sm">
+            <div>
+              <h2 id="diag-title" data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Sensor Diagnostics</h2>
+              <p id="diag-subtitle" class="font-mono text-mono-md text-dark-secondary">VE-DC-001 • OCPP 2.0.1</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm">Simulated</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <div class="p-3 rounded bg-dark-surface-container-low border border-dark-outline-variant">
+              <p class="font-label text-label-sm text-dark-on-surface-variant">Bus Voltage</p>
+              <p id="diag-voltage" class="font-mono text-title-md text-dark-on-surface tabular-nums">402.8 V</p>
+            </div>
+            <div class="p-3 rounded bg-dark-surface-container-low border border-dark-outline-variant">
+              <p class="font-label text-label-sm text-dark-on-surface-variant">Output Current</p>
+              <p id="diag-current" class="font-mono text-title-md text-dark-on-surface tabular-nums">294.0 A</p>
+            </div>
+            <div class="p-3 rounded bg-dark-surface-container-low border border-dark-outline-variant">
+              <p class="font-label text-label-sm text-dark-on-surface-variant">Connector Temp</p>
+              <p id="diag-temp" class="font-mono text-title-md text-dark-secondary tabular-nums">38.4 °C</p>
+            </div>
+            <div class="p-3 rounded bg-dark-surface-container-low border border-dark-outline-variant">
+              <p class="font-label text-label-sm text-dark-on-surface-variant">Relay Contactor</p>
+              <p id="diag-relay" class="font-mono text-title-md text-dark-on-surface">Closed</p>
+            </div>
+          </div>
+
+          <div class="pt-gutter-sm border-t border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span id="diag-heartbeat" class="font-mono text-mono-md text-dark-on-surface-variant">Heartbeat: 2s ago</span>
+            <span id="diag-tariff" class="font-mono text-mono-md text-dark-secondary tabular-nums">$0.38 / kWh</span>
+          </div>
+        </article>
+
+        <!-- Charger Session & Telemetry History (2 cols) -->
+        <article class="h-full lg:col-span-2 bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col">
+          <div class="p-gutter-md border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 id="history-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Charger History — VE-DC-001</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Recent sessions, AI load caps, and relay events</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Simulated Log</span>
+          </div>
+          <div class="divide-y divide-light-outline-variant flex-1" id="history-list">
+            <div class="p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+              <div>
+                <p class="font-label text-label-lg text-light-on-surface">Session #SES-9402 • 42.5 kWh delivered ($16.15)</p>
+                <p class="font-body text-body-md text-light-on-surface-variant">Driver: Sarah Jenkins • Duration: 24m • Peak 121.0 kW</p>
+              </div>
+              <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">Today 18:14</span>
+            </div>
+            <div class="p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+              <div>
+                <p class="font-label text-label-lg text-light-on-surface">AI Load Cap Applied • 150 kW → 120 kW</p>
+                <p class="font-body text-body-md text-light-on-surface-variant">Triggered by Edge-AI Peak Tariff Optimizer (17:00–20:00)</p>
+              </div>
+              <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">Today 17:00</span>
+            </div>
+            <div class="p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+              <div>
+                <p class="font-label text-label-lg text-light-on-surface">Session #SES-9388 • 61.2 kWh delivered ($19.58)</p>
+                <p class="font-body text-body-md text-light-on-surface-variant">Driver: MetroGrid Fleet #12 • Duration: 38m • Invoice INV-8841</p>
+              </div>
+              <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">Today 14:22</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Add / Edit Charger Modal -->
+  <div id="charger-modal" class="hidden fixed inset-0 z-50 bg-dark-surface-container-lowest/80 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg max-w-md w-full p-gutter-lg flex flex-col gap-gutter-md shadow-lg">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-heading" class="font-headline text-title-lg text-light-on-surface">Add New Charger</h3>
+        <button type="button" onclick="closeModal()" aria-label="Close modal" class="p-1 rounded hover:bg-light-surface-container-low text-light-on-surface-variant">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form onsubmit="saveCharger(event)" class="flex flex-col gap-gutter-md">
+        <input type="hidden" id="edit-index" value="-1">
+        <div>
+          <label for="charger-id-input" class="block font-label text-label-sm text-light-on-surface mb-1">Charger ID</label>
+          <input id="charger-id-input" type="text" required placeholder="VE-DC-015" class="w-full rounded border-light-outline-variant text-body-md font-mono">
+        </div>
+        <div>
+          <label for="charger-loc-input" class="block font-label text-label-sm text-light-on-surface mb-1">Station Location &amp; Bay</label>
+          <input id="charger-loc-input" type="text" required placeholder="Downtown Hub • Bay 05" class="w-full rounded border-light-outline-variant text-body-md">
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <div>
+            <label for="charger-kw-input" class="block font-label text-label-sm text-light-on-surface mb-1">Max Power (kW)</label>
+            <input id="charger-kw-input" type="number" min="7" max="350" required value="150" class="w-full rounded border-light-outline-variant text-body-md tabular-nums">
+          </div>
+          <div>
+            <label for="charger-proto-input" class="block font-label text-label-sm text-light-on-surface mb-1">Protocol</label>
+            <select id="charger-proto-input" class="w-full rounded border-light-outline-variant text-body-md">
+              <option value="OCPP 2.0.1">OCPP 2.0.1</option>
+              <option value="ESP32-MQTT">ESP32-MQTT</option>
+              <option value="OCPP 1.6J">OCPP 1.6J</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="charger-status-input" class="block font-label text-label-sm text-light-on-surface mb-1">Initial Status</label>
+          <select id="charger-status-input" class="w-full rounded border-light-outline-variant text-body-md">
+            <option value="Available">Available (Online)</option>
+            <option value="Charging">Charging (Sim)</option>
+            <option value="Offline">Offline</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+          <button type="button" onclick="closeModal()" class="px-gutter-md py-2 rounded border border-light-outline-variant font-label text-label-lg text-light-on-surface">Cancel</button>
+          <button type="submit" class="px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Save Charger</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    let chargers = [
+      { id: 'VE-DC-001', location: 'Downtown Hub • Bay 01', connector: 'CCS2 DC Fast', protocol: 'OCPP 2.0.1', firmware: 'v2.4.1', heartbeat: '2s ago', status: 'Charging', currentKw: 118.4, maxKw: 150, sessionInfo: 'Sarah J. • 28.4 kWh', voltage: '402.8 V', current: '294.0 A', temp: '38.4 °C', tariff: '$0.38 / kWh' },
+      { id: 'VE-DC-002', location: 'Downtown Hub • Bay 02', connector: 'CCS2 DC Fast', protocol: 'OCPP 2.0.1', firmware: 'v2.4.1', heartbeat: '4s ago', status: 'Charging', currentKw: 94.0, maxKw: 150, sessionInfo: 'Fleet #12 • 41.0 kWh', voltage: '398.2 V', current: '236.0 A', temp: '36.9 °C', tariff: '$0.32 / kWh' },
+      { id: 'VE-AC-014', location: 'Tech Park • Bay 06', connector: 'Type 2 AC', protocol: 'ESP32-MQTT', firmware: 'v1.9.3-esp', heartbeat: '1s ago', status: 'Available', currentKw: 0.0, maxKw: 22, sessionInfo: 'Idle • Ready', voltage: '239.4 V', current: '0.0 A', temp: '24.1 °C', tariff: '$0.24 / kWh' },
+      { id: 'VE-DC-005', location: 'Westside Mall • Bay 01', connector: 'CCS2 + CHAdeMO', protocol: 'OCPP 1.6J', firmware: 'v2.1.0', heartbeat: '5s ago', status: 'Charging', currentKw: 62.5, maxKw: 100, sessionInfo: 'David C. • 19.2 kWh', voltage: '391.5 V', current: '159.6 A', temp: '34.8 °C', tariff: '$0.40 / kWh' },
+      { id: 'VE-AC-018', location: 'Tech Park • Bay 08', connector: 'Type 2 AC', protocol: 'ESP32-MQTT', firmware: 'v1.9.3-esp', heartbeat: '3s ago', status: 'Available', currentKw: 0.0, maxKw: 22, sessionInfo: 'Idle • Ready', voltage: '240.1 V', current: '0.0 A', temp: '23.8 °C', tariff: '$0.24 / kWh' },
+      { id: 'VE-DC-009', location: 'Airport North • Bay 03', connector: 'CCS2 DC Fast', protocol: 'OCPP 2.0.1', firmware: 'v2.4.0', heartbeat: '42m ago', status: 'Offline', currentKw: 0.0, maxKw: 150, sessionInfo: 'No link', voltage: '0.0 V', current: '0.0 A', temp: '21.0 °C', tariff: '$0.42 / kWh' }
+    ];
+
+    let activeFilter = 'all';
+
+    function toggleMobileNav() {
+      const sidebar = document.getElementById('sidebar');
+      sidebar.classList.toggle('hidden');
+      sidebar.classList.toggle('fixed');
+      sidebar.classList.toggle('inset-y-0');
+      sidebar.classList.toggle('left-0');
+      sidebar.classList.toggle('z-40');
+    }
+
+    function setFilter(filterVal, btn) {
+      activeFilter = filterVal;
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.className = 'filter-btn px-3 py-1.5 rounded bg-light-surface-container text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-sm';
+      });
+      btn.className = 'filter-btn px-3 py-1.5 rounded bg-dark-surface text-dark-on-surface font-label text-label-sm';
+      renderChargers();
+    }
+
+    function updateStats() {
+      document.getElementById('stat-total').textContent = chargers.length;
+      document.getElementById('stat-available').textContent = chargers.filter(c => c.status === 'Available').length;
+      document.getElementById('stat-charging').textContent = chargers.filter(c => c.status === 'Charging').length;
+      document.getElementById('stat-offline').textContent = chargers.filter(c => c.status === 'Offline').length;
+    }
+
+    function renderChargers() {
+      const query = document.getElementById('search-chargers').value.toLowerCase();
+      const tbody = document.getElementById('chargers-tbody');
+      tbody.innerHTML = '';
+
+      chargers.forEach((c, idx) => {
+        if (activeFilter !== 'all' && c.status !== activeFilter) return;
+        if (query && !c.id.toLowerCase().includes(query) && !c.location.toLowerCase().includes(query)) return;
+
+        const pct = c.maxKw > 0 ? Math.min(100, Math.round((c.currentKw / c.maxKw) * 100)) : 0;
+        let statusBadge = '';
+        let relayBtn = '';
+
+        if (c.status === 'Charging') {
+          statusBadge = '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Charging (Sim)</span>';
+          relayBtn = `<button type="button" onclick="toggleRelay(${idx})" class="px-2.5 py-1 rounded border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container">Stop</button>`;
+        } else if (c.status === 'Available') {
+          statusBadge = '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Available</span>';
+          relayBtn = `<button type="button" onclick="toggleRelay(${idx})" class="px-2.5 py-1 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container">Start</button>`;
+        } else {
+          statusBadge = '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">Offline</span>';
+          relayBtn = '<button type="button" disabled class="px-2.5 py-1 rounded bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant cursor-not-allowed">Offline</button>';
+        }
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-light-surface-container-low';
+        tr.innerHTML = `
+          <td class="px-gutter-md py-3 font-mono text-mono-md text-light-on-surface">${c.id}</td>
+          <td class="px-gutter-md py-3">
+            <p class="font-body text-body-md text-light-on-surface">${c.location}</p>
+            <p class="font-label text-label-sm text-light-on-surface-variant">${c.connector} • ${c.tariff}</p>
+          </td>
+          <td class="px-gutter-md py-3">
+            <p class="font-mono text-mono-md text-light-on-surface">${c.protocol}</p>
+            <p class="font-label text-label-sm text-light-on-surface-variant">${c.firmware} • ${c.heartbeat}</p>
+          </td>
+          <td class="px-gutter-md py-3">${statusBadge}</td>
+          <td class="px-gutter-md py-3">
+            <div class="flex flex-col gap-1 w-36">
+              <span class="font-body text-body-md text-light-on-surface tabular-nums">${c.currentKw.toFixed(1)} / ${c.maxKw} kW</span>
+              <div class="w-full h-1.5 rounded-full bg-light-surface-container overflow-hidden">
+                <div class="h-1.5 rounded-full bg-emerald-green" style="width: ${pct}%"></div>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant">${c.sessionInfo}</span>
+            </div>
+          </td>
+          <td class="px-gutter-md py-3">
+            <div class="flex items-center gap-gutter-xs">
+              ${relayBtn}
+              <button type="button" onclick="inspectHistory(${idx})" aria-label="Inspect diagnostics and history for ${c.id}" class="p-1.5 rounded border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+              </button>
+              <button type="button" onclick="openEditModal(${idx})" aria-label="Edit ${c.id}" class="p-1.5 rounded border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+              </button>
+              <button type="button" onclick="deleteCharger(${idx})" aria-label="Delete ${c.id}" class="p-1.5 rounded border border-light-outline-variant text-light-error hover:bg-light-error-container">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+              </button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      updateStats();
+    }
+
+    function toggleRelay(idx) {
+      const c = chargers[idx];
+      if (c.status === 'Charging') {
+        c.status = 'Available';
+        c.currentKw = 0.0;
+        c.sessionInfo = 'Idle • Ready';
+        c.current = '0.0 A';
+      } else if (c.status === 'Available') {
+        c.status = 'Charging';
+        c.currentKw = Math.round(c.maxKw * 0.78 * 10) / 10;
+        c.sessionInfo = 'Simulated • 0.4 kWh';
+        c.current = '182.0 A';
+      }
+      renderChargers();
+      inspectHistory(idx);
+    }
+
+    function inspectHistory(idx) {
+      const c = chargers[idx];
+      document.getElementById('history-title').textContent = 'Charger History — ' + c.id;
+      document.getElementById('diag-subtitle').textContent = c.id + ' • ' + c.protocol;
+      document.getElementById('diag-voltage').textContent = c.voltage;
+      document.getElementById('diag-current').textContent = c.current;
+      document.getElementById('diag-temp').textContent = c.temp;
+      document.getElementById('diag-relay').textContent = c.status === 'Charging' ? 'Closed' : (c.status === 'Available' ? 'Open' : 'Fault / Offline');
+      document.getElementById('diag-heartbeat').textContent = 'Heartbeat: ' + c.heartbeat;
+      document.getElementById('diag-tariff').textContent = c.tariff;
+    }
+
+    function openAddModal() {
+      document.getElementById('modal-heading').textContent = 'Add New Charger';
+      document.getElementById('edit-index').value = '-1';
+      document.getElementById('charger-id-input').value = '';
+      document.getElementById('charger-loc-input').value = '';
+      document.getElementById('charger-kw-input').value = '150';
+      document.getElementById('charger-proto-input').value = 'OCPP 2.0.1';
+      document.getElementById('charger-status-input').value = 'Available';
+      document.getElementById('charger-modal').classList.remove('hidden');
+    }
+
+    function openEditModal(idx) {
+      const c = chargers[idx];
+      document.getElementById('modal-heading').textContent = 'Edit Charger ' + c.id;
+      document.getElementById('edit-index').value = String(idx);
+      document.getElementById('charger-id-input').value = c.id;
+      document.getElementById('charger-loc-input').value = c.location;
+      document.getElementById('charger-kw-input').value = String(c.maxKw);
+      document.getElementById('charger-proto-input').value = c.protocol;
+      document.getElementById('charger-status-input').value = c.status;
+      document.getElementById('charger-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('charger-modal').classList.add('hidden');
+    }
+
+    function saveCharger(e) {
+      e.preventDefault();
+      const idx = parseInt(document.getElementById('edit-index').value, 10);
+      const id = document.getElementById('charger-id-input').value.trim();
+      const location = document.getElementById('charger-loc-input').value.trim();
+      const maxKw = parseInt(document.getElementById('charger-kw-input').value, 10) || 50;
+      const protocol = document.getElementById('charger-proto-input').value;
+      const status = document.getElementById('charger-status-input').value;
+      const currentKw = status === 'Charging' ? Math.round(maxKw * 0.75 * 10) / 10 : 0.0;
+
+      const entry = {
+        id,
+        location,
+        connector: maxKw >= 50 ? 'CCS2 DC Fast' : 'Type 2 AC',
+        protocol,
+        firmware: protocol === 'ESP32-MQTT' ? 'v1.9.3-esp' : 'v2.4.1',
+        heartbeat: status === 'Offline' ? 'Offline' : 'Just now',
+        status,
+        currentKw,
+        maxKw,
+        sessionInfo: status === 'Charging' ? 'Simulated • 0.0 kWh' : (status === 'Available' ? 'Idle • Ready' : 'No link'),
+        voltage: status === 'Offline' ? '0.0 V' : (maxKw >= 50 ? '400.0 V' : '240.0 V'),
+        current: status === 'Charging' ? '180.0 A' : '0.0 A',
+        temp: status === 'Charging' ? '34.0 °C' : '24.0 °C',
+        tariff: maxKw >= 50 ? '$0.38 / kWh' : '$0.24 / kWh'
+      };
+      if (idx >= 0) {
+        chargers[idx] = entry;
+      } else {
+        chargers.unshift(entry);
+      }
+      closeModal();
+      renderChargers();
+    }
+
+    function deleteCharger(idx) {
+      chargers.splice(idx, 1);
+      renderChargers();
+    }
+
+    window.addEventListener('DOMContentLoaded', renderChargers);
+  </script>
+
+
+</body></html>

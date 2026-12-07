@@ -1,0 +1,22 @@
+{
+  "appId": "com.voltedge.ai",
+  "appName": "VoltEdge AI",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1500,
+      "launchAutoHide": true,
+      "backgroundColor": "#0A1325",
+      "showSpinner": false,
+      "androidSplashResourceName": "splash_voltedge"
+    },
+    "StatusBar": {
+      "overlaysWebView": false,
+      "backgroundColor": "#0A1325",
+      "style": "DARK"
+    }
+  }
+}

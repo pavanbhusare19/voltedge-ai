@@ -1,0 +1,6 @@
+{
+  "name": "VoltEdge AI",
+  "description": "Smart EV charging management platform with edge-AI load optimization, real-time telemetry, and OCPP/MQTT charger fleet control.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
